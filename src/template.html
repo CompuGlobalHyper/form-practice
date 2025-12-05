@@ -1,11 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title></title>
-</head>
-<body>
-    
-</body>
+  </head>
+  <body>
+    <main>
+      <div class="form-container">
+        <form action="get" novalidate>
+          <label for="email">Please enter a valid email address:</label
+          ><input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="johndoe@example.com"
+            minlength="8"
+            required
+          />
+          <span class="error" aria-live="polite"></span>
+          <label for="country">What is the name of your country?</label
+          ><input
+            type="text"
+            name="country"
+            id="country"
+            placeholder="United States of America"
+            minlength="4"
+            required
+          />
+          <span class="error" aria-live="polite"></span>
+          <label for="zipcode">What is your zipcode?</label
+          ><input
+            type="text"
+            name="zipcode"
+            id="zipcode"
+            placeholder="90038"
+            pattern="(\d{5}([\-]\d{4})?)"
+            required
+          />
+          <span class="error" aria-live="polite">Invalid zipcode!</span>
+          <label for="password">Enter password:</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            minlength="8"
+            maxlength="16"
+            placeholder="************"
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,16}" 
+            required
+          />
+          <span class="error" aria-live="polite"></span>
+          <label for="confirmation">Re-enter password:</label>
+          <input
+            type="password"
+            name="confirmation"
+            id="confirmation"
+            placeholder="************"
+            required
+          />
+          <span class="error" aria-live="polite"></span>
+          <button>Submit</button>
+        </form>
+      </div>
+    </main>
+  </body>
 </html>

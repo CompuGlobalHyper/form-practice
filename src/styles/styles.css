@@ -1,54 +1,55 @@
-/* 1. Use a more-intuitive box-sizing model */
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-/* 2. Remove default margin */
-* {
-  margin: 0;
-}
-
-/* 3. Enable keyword animations */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    interpolate-size: allow-keywords;
-  }
-}
-
+html,
 body {
-  /* 4. Add accessible line-height */
-  line-height: 1.5;
-  /* 5. Improve text rendering */
-  -webkit-font-smoothing: antialiased;
+  height: 100vh;
 }
 
-/* 6. Improve media defaults */
-img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
+main {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  margin: 10rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-/* 7. Inherit fonts for form controls */
-input, button, textarea, select {
-  font: inherit;
+.form-container {
+  border: 1px solid rgb(189, 189, 189);
+  border-radius: 2px;
 }
 
-/* 8. Avoid text overflows */
-p, h1, h2, h3, h4, h5, h6 {
-  overflow-wrap: break-word;
+form {
+  min-width: 600px;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  align-items: flex-start;
 }
 
-/* 9. Improve line wrapping */
-p {
-  text-wrap: pretty;
-}
-h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
+input {
+  min-width: 400px;
+  border: 2px solid rgb(189, 189, 189);
+  border-radius: 2px;
+  padding: 4px 4px 4px 10px;
+  margin-bottom: 8px;
 }
 
-/*
-  10. Create a root stacking context
-*/
-#root, #__next {
-  isolation: isolate;
+ input:not(:focus):not(:placeholder-shown):invalid {
+  border: 2px solid rgb(224, 76, 76);
+}
+
+input:valid {
+  border: 2px solid rgb(47, 154, 47);
+}
+span {
+  opacity: 0;
+}
+
+span.active {
+  border-radius: 2px;
+  margin-top: -12px;
+  padding: 0 4px;
+  opacity: 1;
+  background-color: rgb(224, 76, 76);
+  color: white;
 }
