@@ -2,6 +2,7 @@ import "./styles/comeau_reset.css";
 import "./styles/styles.css";
 
 (function () {
+  const form = document.querySelector("form");
   const email = document.getElementById("email");
   const emailError = email.nextElementSibling;
   const country = document.getElementById("country");
@@ -12,6 +13,12 @@ import "./styles/styles.css";
   const passwordError = password.nextElementSibling;
   const confirmation = document.getElementById("confirmation");
   const confirmationError = confirmation.nextElementSibling;
+
+  form.addEventListener("submit", (event) => {
+    if (!form.checkValidity()) {
+        event.preventDefault()
+    }
+  })
 
   function showEmailError() {
     if (email.validity.valueMissing) {
